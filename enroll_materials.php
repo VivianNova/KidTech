@@ -24,8 +24,8 @@ $conn = db_connect();
             $file = $row['file_path'];
             // normalize path stored by admin (may contain ../)
             $file = preg_replace('#^(\.\./)+#', '', $file);
-            // ensure path is relative to site root
-            $fileUrl = '/' . trim($file, '/');
+            // ensure path is relative to app base (KidTech lives under /KidTech)
+            $fileUrl = '/KidTech/' . ltrim($file, '/');
             echo '<tr>';
             echo '<td>' . htmlspecialchars($row['title']) . '</td>';
             echo '<td>' . nl2br(htmlspecialchars($row['description'])) . '</td>';

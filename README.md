@@ -75,15 +75,10 @@ KidTech Academy is a playful PHP/MySQL web application for managing kid-friendly
    ```
 
 3. **Configure credentials**  
-   Copy `db_connect.php` (or create `db_config.php` if preferred) with your host, username, password, and database name. Example:
-   ```php
-   function db_connect() {
-       $conn = new mysqli('localhost', 'kidtech_user', 'strong_password', 'kidtech');
-       if ($conn->connect_error) {
-           die('Connection failed: ' . $conn->connect_error);
-       }
-       return $conn;
-   }
+   Duplicate the example environment file and update it with your local DB settings:
+   ```bash
+   cp .env.example .env
+   # then edit .env
    ```
 
 4. **Initialize tables**  
@@ -96,12 +91,13 @@ KidTech Academy is a playful PHP/MySQL web application for managing kid-friendly
 | Variable        | Description                           | Default        |
 |-----------------|---------------------------------------|----------------|
 | `DB_HOST`       | Database host                         | `localhost`    |
-| `DB_USER`       | Database username                     | `root`         |
-| `DB_PASSWORD`   | Database password                     | *(blank)*      |
-| `DB_NAME`       | Database name                         | `kidtech`      |
+| `DB_PORT`       | Database port                         | `3306`         |
+| `DB_DATABASE`   | Database name                         | `KidTech`      |
+| `DB_USERNAME`   | Database username                     | `kidtechdb`    |
+| `DB_PASSWORD`   | Database password                     | `StrongPass123!` |
 | `APP_BASE_URL`  | Base path (e.g. `/KidTech/`)          | `/KidTech/`    |
 
-Use environment variables or a config file to override these when deploying.
+Use the `.env` file (or true environment variables in production) to override these defaults when deploying.
 
 ---
 
